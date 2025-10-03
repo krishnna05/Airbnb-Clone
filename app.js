@@ -85,6 +85,11 @@ app.use((req, res, next) => {
     next();
 });
 
+// ADD THIS ROUTE FOR THE HOME PAGE REDIRECT
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 // Router Middle Ware
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
@@ -100,6 +105,7 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render("error.ejs", { message });
 });
 
-app.listen(8080, () => {
-    console.log("listning port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+    console.log(`listening on port ${port}`);
 });
