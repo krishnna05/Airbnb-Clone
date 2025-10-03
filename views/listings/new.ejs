@@ -1,0 +1,113 @@
+<%- layout('/layouts/boilerplate') %>
+
+<div class="row mt-4 mb-5">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+        <div class="listing-form-container">
+            <div class="listing-form-header">
+                <h3>Create a New Listing</h3>
+                <p>Please fill out the details below to add your property to Airbnb.</p>
+            </div>
+
+       
+             <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data" id="new-listing-form">
+
+                <div class="mb-4">
+                    <label class="form-label" for="title">Title</label>
+                    <input required class="form-control" type="text" id="title" name="listing[title]" placeholder="e.g., Cozy Beachfront Cottage">
+                    <div class="valid-feedback">Title 
+looks good!</div>
+                    <div class="invalid-feedback">Please enter a catchy title.</div>
+                </div>
+             
+                <div class="mb-4">
+                    <label class="form-label" for="description">Description</label>
+      
+               <textarea class="form-control" id="description" name="listing[description]" placeholder="Describe your property in detail..." required rows="4"></textarea>
+                    <div class="invalid-feedback">A good description is required.</div>
+                </div>
+    
+                <div class="mb-4">
+              
+       <label class="form-label" for="location">Location</label>
+                    <input required class="form-control" type="text" id="location" name="listing[location]" placeholder="e.g., Malibu, California">
+                    <div class="invalid-feedback">Location name should be valid.</div>
+                </div>
+
+                <div class="row">
+      
+               <div class="mb-4 col-md-6">
+                        <label class="form-label" for="price">Price (per night)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+  
+                           <input required class="form-control" name="listing[price]" id="price" placeholder="1200">
+                            <div class="invalid-feedback">Price should be a valid number.</div>
+                        </div>
+           
+         </div>
+                    <div class="mb-4 col-md-6">
+                         <label class="form-label" for="country">Country</label>
+                         <input required class="form-control" type="text" id="country" name="listing[country]" placeholder="e.g., United States">
+         
+                <div class="invalid-feedback">Country name should be valid.</div>
+                    </div>
+                </div>
+      
+                <div class="mb-4">
+                    <label 
+ class="form-label" for="image">Upload Listing Image</label>
+                    <input required class="form-control" type="file" id="image" name="listing[image]" accept="image/*">
+                    <div class="invalid-feedback">An image is required.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 listing-form-btn">Add Listing</button>
+          
+   </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const newListingForm = document.getElementById('new-listing-form');
+    const imageInput = document.getElementById('image');
+
+    newListingForm.addEventListener('submit', async (event) => {
+        // Prevent the form from submitting immediately
+        event.preventDefault();
+
+        const imageFile = imageInput.files[0];
+        
+        // If no file is selected, or it's not an image, submit normally
+        if (!imageFile || !imageFile.type.startsWith('image/')) {
+            newListingForm.submit();
+            return;
+        }
+
+        // Compression options
+        const options = {
+            maxSizeMB: 1, // Max file size in MB
+            maxWidthOrHeight: 1920, // Max width or height
+            useWebWorker: true,
+        };
+
+        try {
+            console.log(`Original file size: ${(imageFile.size / 1024 / 1024).toFixed(2)} MB`);
+            
+            const compressedFile = await imageCompression(imageFile, options);
+            console.log(`Compressed file size: ${(compressedFile.size / 1024 / 1024).toFixed(2)} MB`);
+
+            // Create a new FileList object with the compressed file
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(compressedFile);
+            imageInput.files = dataTransfer.files;
+
+            // Now, submit the form with the compressed file
+            newListingForm.submit();
+
+        } catch (error) {
+            console.error('Error during image compression:', error);
+            // If compression fails, submit the original file
+            newListingForm.submit();
+        }
+    });
+</script>

@@ -1,0 +1,777 @@
+:root {
+    --primary-color: #FF5A5F;
+    --secondary-color: #00A699;
+    --text-color: #484848;
+    --light-gray: #f7f7f7;
+    --border-color: #ebebeb;
+}
+
+body {
+    font-family: 'Poppins', sans-serif !important;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
+
+/* General Button Styles */
+.add-btn, .edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* Sticky Navbar */
+.navbar {
+    height: 4rem !important;
+    background-color: white !important;
+    position: sticky !important;   /* keeps it fixed while scrolling */
+    top: 0 !important;             /* stick to top */
+    z-index: 1030 !important;      /* make sure it stays above other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important; /* subtle shadow */
+}
+
+
+nav.navbar.sticky-top {
+    background-color: white !important; /* This creates the solid white box */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand i,
+.navbar-brand b {
+    color: var(--primary-color);
+    font-size: 1.5rem; /* Reduced font size from 1.7rem */
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+/* New Airbnb-style Footer Section */
+.site-footer {
+    background-color: var(--light-gray);
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: text-decoration 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.copyright {
+    color: var(--text-color);
+}
+
+.copyright a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.copyright a:hover {
+    text-decoration: underline;
+}
+
+.socials a {
+    margin-left: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+/* Listing Cards on Index Page */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+    transition: transform 0.2s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 1rem 0 !important;
+}
+
+.listing-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.listing-title {
+    font-weight: 600;
+    color: var(--text-color);
+    flex-grow: 1;
+    padding-right: 0.5rem;
+}
+
+.listing-rating {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.listing-rating .fa-star {
+    color: #ffb400; /* Gold color for the star */
+    font-size: 0.8rem;
+    margin-right: 0.25rem;
+}
+
+.listing-location {
+    color: #717171;
+    font-size: 0.9rem;
+    margin: 0.2rem 0;
+}
+
+.listing-price {
+    margin-top: 0.5rem;
+}
+
+.listing-price b {
+    color: var(--text-color);
+}
+
+.list-link {
+    text-decoration: none;
+}
+
+/* Card Effect Overlay (Hidden) */
+.card-img-overlay {
+    display: none;
+}
+
+/* Map */
+#map {
+    height: 400px;
+    width: 100%;
+ }
+
+ /* General Form Styles */
+.form-control {
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 90, 95, 0.25);
+    border-color: var(--primary-color);
+}
+
+.btn-dark {
+    background-color: var(--primary-color) !important;
+    border: none !important;
+}
+
+.btn-success {
+    background-color: var(--secondary-color) !important;
+    border: none !important;
+}
+
+/* Redesigned Listing Show Page Section */
+.listing-show-container {
+    background-color: #ffffff;
+}
+
+.listing-show-header {
+    margin-bottom: 1.5rem;
+}
+
+.listing-show-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.listing-show-meta {
+    font-size: 1rem;
+    color: #717171;
+}
+
+.listing-show-meta span {
+    margin-right: 1.5rem;
+}
+
+.listing-show-meta i {
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+}
+
+.listing-show-image-wrapper {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listing-show-image-wrapper:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.listing-show-img {
+    width: 100%;
+    max-height: 65vh; /* Adjusted height */
+    object-fit: cover;
+    display: block;
+}
+
+.listing-show-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.listing-show-description,
+.listing-show-price {
+    background-color: #f9f9f9;
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.listing-show-info h4 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+}
+
+.listing-show-info p {
+    line-height: 1.7;
+    color: #484848;
+}
+
+.listing-show-price p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Review Form Section */
+.review-form-container {
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.review-form-container h4 {
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.review-form-container .form-label {
+    font-weight: 500;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.starability-slot > label {
+    transition: transform 0.2s ease-in-out, background-position 0.1s;
+}
+
+.starability-slot > label:hover {
+    transform: scale(1.1);
+}
+
+.review-form-container textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+    border-width: 2px;
+    border-color: #e0e0e0;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1rem;
+    padding: 1rem;
+}
+
+.review-form-container textarea.form-control:focus {
+     border-color: var(--primary-color);
+     box-shadow: 0 0 0 4px rgba(254, 66, 77, 0.1);
+}
+
+.btn-submit-review {
+    background-color: #222222 !important;
+    border: none !important;
+    color: white !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-transform: none; /* Removed uppercase */
+}
+
+.btn-submit-review:hover {
+    background-color: #000000 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Modern "All Reviews" Section */
+.all-reviews-container h3 {
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.all-reviews-container h3 .fa-star {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+.review-card-display {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.review-card-display:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transform: translateY(-4px);
+}
+
+.review-header {
+    display: flex;
+    align-items: flex-start; /* Aligns items to the top */
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+}
+
+.reviewer-avatar {
+    font-size: 2.5rem;
+    color: #717171;
+    margin-right: 1rem;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.review-date {
+    font-size: 0.85rem;
+    color: #717171;
+}
+
+.review-comment {
+    line-height: 1.6;
+}
+
+.btn-review-delete {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    padding: 0.25rem 0.5rem;
+}
+
+.btn-review-delete:hover {
+    opacity: 1;
+}
+
+/* No Reviews Message */
+.no-reviews-message {
+    background-color: #f9f9f9;
+    border: 1px dashed var(--border-color);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.no-reviews-message h4 {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.no-reviews-message p {
+    color: #717171;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
+
+/* Responsive Media Queries */
+@media (max-width: 992px) {
+    .nav-center-search {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .listing-show-info {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .listing-show-title {
+        font-size: 2rem;
+    }
+}
+
+/* =================================== */
+/* Authentication Form Styles (Signup/Login) */
+/* =================================== */
+
+.auth-form-container {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-form-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.auth-form-header h3 {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.auth-form-header p {
+    color: #717171;
+    font-size: 0.95rem;
+}
+
+.form-group .form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.input-with-icon .form-control {
+    padding-left: 40px; /* Make space for the icon */
+}
+
+.auth-btn {
+    background-color: var(--primary-color) !important;
+    border: none !important;
+    padding: 0.8rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease !important;
+}
+
+.auth-btn:hover {
+    background-color: #e04f54 !important;
+    transform: translateY(-2px);
+}
+
+.auth-switch-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.auth-switch-link a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* =================================== */
+/* Listing Form Styles (New/Edit) */
+/* =================================== */
+
+.listing-form-container {
+    background-color: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.listing-form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+.listing-form-header h3 {
+    font-weight: 600;
+}
+
+.listing-form-header p {
+    font-size: 1rem;
+    color: #717171;
+    margin-bottom: 0;
+}
+
+.listing-form-container .form-label {
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: #333;
+}
+
+.listing-form-container .form-control,
+.listing-form-container .input-group-text {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+}
+
+.listing-form-container textarea.form-control {
+    resize: vertical;
+}
+
+.listing-form-btn {
+    background-color: var(--primary-color) !important;
+    border: none !important;
+    padding: 0.9rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    font-size: 1.1rem !important;
+    margin-top: 1rem;
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease !important;
+}
+
+.listing-form-btn:hover {
+    background-color: #e04f54 !important;
+    transform: translateY(-2px);
+}
+
+/* Style for original image on edit page */
+.edit-form-image {
+    width: 200px;
+    height: auto;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Responsive Navbar Customization */
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+        background-color: white;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-center-search {
+        display: none;
+    }
+}
+
+/* New, eye-catching style for login page error alert */
+.login-error-alert {
+    border: none;
+    font-weight: 500;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modern Edit/Delete Buttons on Show Page */
+.btns {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btns .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease-in-out;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btns .btn-edit {
+    background-color: #222222;
+    color: white;
+}
+
+.btns .btn-edit:hover {
+    background-color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btns .btn-delete {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btns .btn-delete:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.2);
+}
+
+/* Enhanced Eye-Catching Error Page Styles */
+.error-container-enhanced {
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    border: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.error-icon-enhanced {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.error-heading-enhanced {
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: var(--text-color);
+}
+
+.error-container-enhanced p {
+    font-size: 1.1rem;
+    color: #717171;
+    margin-bottom: 1.5rem;
+}
+
+.error-details {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--light-gray);
+    border-radius: 0.5rem;
+    border: 1px dashed var(--border-color);
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.error-details code {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    white-space: pre-wrap; /* Allows the error message to wrap */
+}
+
+/* Simple bounce animation for the icon */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}

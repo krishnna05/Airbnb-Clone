@@ -1,0 +1,19 @@
+<% layout('/layouts/boilerplate') %>
+<div class="row mt-5">
+    <div class="col-10 offset-1 col-lg-8 offset-lg-2">
+        <div class="error-container-enhanced text-center">
+            <div class="error-icon-enhanced">
+                <i class="fa-solid fa-person-digging"></i>
+            </div>
+            <h1 class="error-heading-enhanced">Oops! We've Hit a Snag.</h1>
+            <p>It seems there was an issue with your request.</p>
+            
+            <div class="error-details">
+                <strong>Error Details:</strong>
+                <code><%= message %></code>
+            </div>
+
+            <a href="/listings" class="btn btn-dark mt-4">Go Back Home</a>
+        </div>
+    </div>
+</div>

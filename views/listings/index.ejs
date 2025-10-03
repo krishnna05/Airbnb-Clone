@@ -1,0 +1,140 @@
+<% layout('/layouts/boilerplate') %>
+<body>
+   <style>
+    #filters {
+        display: flex;
+        justify-content: center; /* Centers the filter icons */
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        align-items: center;
+        padding: 0 2rem; /* Adds padding on the sides */
+    }
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+    .filter {
+        text-align: center;
+        margin: 1.5rem 1rem; /* Adjusted top/bottom and side margins for better spacing */
+        opacity: 0.7;
+        transition: opacity 0.2s ease;
+    }
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+    .filter i {
+        font-size: 1.1rem; /* Increased icon size */
+        margin-bottom: 0.3rem; /* Adds a bit of space between the icon and text */
+    }
+    .filter p {
+        font-size: 0.8rem;
+    }
+    .filter-link {
+        text-decoration: none;
+        color: inherit;
+    }
+   </style>
+    <div id="filters">
+        <a href="/listings?category=Trending" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </div>
+        </a>
+        <a href="/listings?category=Rooms" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </div>
+        </a>
+        <a href="/listings?category=Iconic cities" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-mountain-city"></i></div>
+                <p>Iconic cities</p>
+            </div>
+        </a>
+        <a href="/listings?category=Mountains" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-mountain"></i></div>
+                <p>Mountains</p>
+            </div>
+        </a>
+        <a href="/listings?category=Castles" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-brands fa-fort-awesome"></i></div>
+                <p>Castles</p>
+            </div>
+        </a>
+        <a href="/listings?category=Amazing Polls" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-person-swimming"></i></div>
+                <p>Amazing Polls</p>
+            </div>
+        </a>
+        <a href="/listings?category=Camping" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-campground"></i></div>
+                <p>Camping</p>
+            </div>
+        </a>
+        <a href="/listings?category=Farms" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-tractor"></i></div>
+                <p>Farms</p>
+            </div>
+        </a>
+        <a href="/listings?category=Arctic" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-igloo"></i></div>
+                <p>Arctic</p>
+            </div>
+        </a>
+        <a href="/listings?category=Domes" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-landmark-dome"></i></div>
+                <p>Domes</p>
+            </div>
+        </a>
+        <a href="/listings?category=Boats" class="filter-link">
+            <div class="filter">
+                <div><i class="fa-solid fa-ship"></i></div>
+                <p>Boats</p>
+            </div>
+        </a>
+    </div>
+
+    <% if (typeof category !== 'undefined' && category) { %>
+        <div class="text-center my-3">
+            <a href="/listings" class="btn btn-outline-dark">Clear Filter</a>
+        </div>
+    <% } %>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+        <% if(allListings && allListings.length > 0) { %>
+            <% for(let list of allListings) { %>
+                <a href="/listings/<%= list.id %>" class="list-link">
+                    <div class="card col listing-card" >
+                        <img src="<%= list.image.url %>" class="card-img-top" style="height: 20rem;" alt="listings-img">
+                        <div class="card-body">
+                            <div class="listing-details">
+                                <span class="listing-title"><%= list.title %></span>
+                                <span class="listing-rating">
+                                    <i class="fa-solid fa-star"></i> 
+                                    <%= list.avgRating %>
+                                </span>
+                            </div>
+                            <p class="listing-location"><%= list.location %></p>
+                            <p class="listing-price"><b>&#8377; <%= list.price.toLocaleString("en-IN") %></b> night</p>
+                        </div>
+                    </div>
+                </a>
+            <% } %>
+        <% } else { %>
+            <div class="col-12">
+                <p class="text-center h5 mt-5">No listings found for this category!</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+
